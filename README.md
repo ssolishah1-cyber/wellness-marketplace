@@ -98,7 +98,7 @@ npm run build:site && node scripts/serve-site.mjs &      # demo site on :5050
 PIPER=/path/to/piper PIPER_VOICE=/path/to/en-us-lessac-medium.onnx node scripts/demo-videos.mjs
 ```
 
-Needs ffmpeg and the Piper text-to-speech voice (`pip install piper-tts`; voice from the rhasspy/piper v0.0.2 GitHub release). Videos land in `demo-videos/`. Edit the narration and steps in the `VIDEOS` list.
+Needs ffmpeg and Piper text-to-speech (`pip install piper-tts`). The chosen voice is **en-us-libritts-high** from the rhasspy/piper v0.0.2 GitHub release (`voice-en-us-libritts-high.tar.gz`). Videos land in `demo-videos/`. Edit the narration and steps in the `VIDEOS` list.
 ```
 
 ## Adding it to the Lovable nutrition app
