@@ -88,6 +88,19 @@ npm run e2e:launch           # setup wizard, legal pages, data download/delete, 
 node tests/e2e-admin.mjs     # exercise library, plan photos and swaps, admin panel
 ```
 
+## Demo videos
+
+`scripts/demo-videos.mjs` records seven narrated, captioned portrait videos (1080×1920) of the app in demo mode:
+getting started, nutrition, fitness, health focus and Learn, the Market, and two admin walkthroughs.
+
+```bash
+npm run build:site && node scripts/serve-site.mjs &      # demo site on :5050
+PIPER=/path/to/piper PIPER_VOICE=/path/to/en-us-lessac-medium.onnx node scripts/demo-videos.mjs
+```
+
+Needs ffmpeg and the Piper text-to-speech voice (`pip install piper-tts`; voice from the rhasspy/piper v0.0.2 GitHub release). Videos land in `demo-videos/`. Edit the narration and steps in the `VIDEOS` list.
+```
+
 ## Adding it to the Lovable nutrition app
 
 **Option A: copy the code (recommended once the Lovable project is synced to GitHub)**
