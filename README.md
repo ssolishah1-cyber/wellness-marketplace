@@ -99,6 +99,8 @@ PIPER=/path/to/piper PIPER_VOICE=/path/to/en-us-lessac-medium.onnx node scripts/
 ```
 
 Needs ffmpeg and Piper text-to-speech (`pip install piper-tts`). The chosen voice is **en-us-libritts-high** from the rhasspy/piper v0.0.2 GitHub release (`voice-en-us-libritts-high.tar.gz`). Videos land in `demo-videos/`. Edit the narration and steps in the `VIDEOS` list.
+
+**Documentation series.** `scripts/docs-videos.mjs` (same setup) records six landscape (1920×1080) videos for the owner: the big picture (services, accounts, security, GoHighLevel), the code, the database, the user app, the admin panel, and running and releasing. Code slides read the real files, so re-run it after big changes. Output: `demo-videos/docs/`.
 ```
 
 ## Adding it to the Lovable nutrition app
