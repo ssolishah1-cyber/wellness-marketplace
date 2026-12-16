@@ -9,7 +9,7 @@ import { CategorySponsor, FeaturedSlot, useLiveAds } from "@/components/ads";
 
 type Sort = "newest" | "price_asc" | "price_desc";
 
-// Free features inside the app that belong in a Market category.
+// Features inside the app (they need a plan) that belong in a Market category.
 const IN_APP: Record<string, { to: string; title: string; text: string }[]> = {
   fitness: [
     { to: "/workouts", title: "Your weekly workout plan", text: "Home or gym, matched to your level and health focus" },
@@ -74,8 +74,8 @@ export default function CategoryPage() {
       )}
       {sponsor && <CategorySponsor ad={sponsor} />}
       {slug && IN_APP[slug] && (
-        <section aria-label="Free in this app" className="grid gap-2">
-          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-brand-700"><Sparkles className="h-4 w-4" /> Free in this app</h2>
+        <section aria-label="In this app" className="grid gap-2">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-brand-700"><Sparkles className="h-4 w-4" /> In this app</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {IN_APP[slug].map((x) => (
               <Link key={x.to} to={x.to} className="card flex items-center gap-3 p-3 transition hover:border-brand-500">

@@ -15,6 +15,8 @@ export const purchasesAvailable = Capacitor.isNativePlatform() && !!KEY;
 
 /** Store wording for this device. The iPhone app must not mention Google Play, and vice versa. */
 export const storeAccount = platform === "ios" ? "Apple Account" : platform === "android" ? "Google Play account" : "Apple Account or Google Play account";
+export const storeName = platform === "ios" ? "App Store" : platform === "android" ? "Google Play" : "App Store or Google Play";
+export const storeCompany = platform === "ios" ? "Apple" : platform === "android" ? "Google" : "Apple or Google";
 
 type Rc = typeof import("@revenuecat/purchases-capacitor").Purchases;
 let rc: Promise<Rc> | null = null;

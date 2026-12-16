@@ -19,7 +19,7 @@ export default function LearnPage() {
     <div className="mx-auto grid max-w-xl grid-cols-[minmax(0,1fr)] gap-4">
       <div className="animate-rise">
         <h1 className="text-[26px] font-extrabold">Learn</h1>
-        <p className="text-sm text-ink-muted">Short, practical articles from our care team. New ones every Tuesday and Friday.</p>
+        <p className="text-sm text-ink-muted">Short, practical articles from our care team.</p>
       </div>
       {mine.length > 0 && (
         <div className="flex gap-1.5">
@@ -32,7 +32,7 @@ export default function LearnPage() {
       <ErrorNote error={list.error} />
       {list.isLoading ? <Spinner /> : shown.length
         ? <div className="grid gap-2">{shown.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
-        : <EmptyState title={forYou ? "Nothing for your focus yet" : "No articles yet"}>New articles arrive every Tuesday and Friday.</EmptyState>}
+        : <EmptyState title={forYou ? "Nothing for your focus yet" : "No articles yet"}>New articles will appear here.</EmptyState>}
     </div>
   );
 }

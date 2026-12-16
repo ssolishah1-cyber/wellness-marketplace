@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { LifeBuoy, Trash2 } from "lucide-react";
+import { storeName } from "@/lib/purchases";
 
 // Public support page. The app stores require a support URL and (Google Play)
 // a web page explaining how to delete an account without the app installed.
@@ -18,6 +19,8 @@ export default function HelpPage() {
         <ul className="ml-5 list-disc space-y-1">
           <li><b>Forgot your password?</b> On the sign-in screen, tap “Forgot password?” and follow the email link.</li>
           <li><b>Change your calorie or weight goals?</b> Profile → Goals → Edit, or Recalculate.</li>
+          <li><b>Change or cancel a plan?</b> Profile → Your plan. Plans are managed in your {storeName} account.</li>
+          <li><b>Bought a plan on another phone?</b> Profile → Your plan → See plans → Restore purchases.</li>
           <li><b>Switch between lb and kg?</b> Profile → Units.</li>
           <li><b>Reminders not arriving?</b> Allow notifications for {APP} in your phone's Settings, then turn reminders on in Profile.</li>
         </ul>

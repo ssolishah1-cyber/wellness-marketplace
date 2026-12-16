@@ -11,6 +11,8 @@ import { ConditionIcon, ConditionPicker, FitnessPicker, FoodPrefPicker, type Fit
 import { LEVEL_LABEL, PLACE_LABEL } from "@/lib/fitness";
 import { useProfile } from "@/components/nutrition";
 import { YourPlan } from "@/components/plan";
+import { manageSubscriptionsUrl } from "@/lib/purchases";
+import { TargetSources } from "@/components/sources";
 import { useToast } from "@/components/Toast";
 import { isDemoMode, supabase } from "@/integrations/supabase/client";
 import { ErrorNote, Field, Spinner, useViewer } from "@/components/ui";
@@ -75,6 +77,7 @@ function SignedInProfile({ userId, email, isStaff }: { userId: string; email: st
             <Goal k="Goal weight" v={p.goal_weight_kg ? `${toDisplayWeight(p.goal_weight_kg, units)} ${weightUnit(units)}` : "Not set"} />
           </dl>
         )}
+        <TargetSources />
         <ErrorNote error={save.error} />
       </section>
 
@@ -100,14 +103,6 @@ function SignedInProfile({ userId, email, isStaff }: { userId: string; email: st
         <div className="flex items-center justify-between gap-3">
           <div><b className="text-sm">Use my health data in the Market</b><p className="text-xs text-ink-muted">Always off. Your meals, weight, goals and health focus never choose or rank marketplace listings.</p></div>
           <span className="relative h-[26px] w-11 shrink-0 cursor-not-allowed rounded-full bg-[#e8eee7] opacity-70" role="switch" aria-checked="false" aria-disabled="true" aria-label="Locked off"><i className="absolute left-[3px] top-[3px] h-5 w-5 rounded-full bg-white shadow" /></span>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <div><b className="text-sm">Weekly progress email</b><p className="text-xs text-ink-muted">A summary of your logs every Monday</p></div>
-          <button role="switch" aria-checked={p.weekly_email} aria-label="Weekly progress email" disabled={save.isPending}
-            onClick={() => save.mutate({ weekly_email: !p.weekly_email })}
-            className={`relative h-[26px] w-11 shrink-0 rounded-full transition ${p.weekly_email ? "bg-brand-600" : "bg-[#e8eee7]"}`}>
-            <i className={`absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all ${p.weekly_email ? "left-[21px]" : "left-[3px]"}`} />
-          </button>
         </div>
       </section>
 
@@ -197,6 +192,7 @@ function YourData({ email }: { email: string | null }) {
       ) : (
         <div className="grid gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
           <p className="text-sm text-rose-900">This permanently deletes <b>{email ?? "your account"}</b> and all your meals, water, weight, workouts, goals, health focus and questions sent to providers. It can't be undone.</p>
+          <p className="text-sm text-rose-900">Deleting your account does not cancel a subscription. If you have one, <a href={manageSubscriptionsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">cancel it in your store account</a> first.</p>
           <Field label='Type DELETE to confirm'><input id="confirm-delete" className="input" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} /></Field>
           <ErrorNote error={remove.error} />
           <div className="flex gap-2">

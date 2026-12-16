@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Info, Search, Store } from "lucide-react";
 import { api } from "@/lib/api";
+import { isSafeHttpUrl } from "@/lib/outbound";
 import {
   CategoryIcon, EmptyState, ListingCard, NUTRITION_INDEPENDENCE_NOTE, SkeletonGrid, SponsoredBadge, useCategories, useViewer,
 } from "@/components/ui";
@@ -15,6 +16,8 @@ export default function MarketHome() {
   const { data: viewer } = useViewer();
   const featured = useQuery({ queryKey: ["brands", "featured"], queryFn: () => api.listBrands({ featuredOnly: true }) });
   const listings = useQuery({ queryKey: ["listings", "published", q], queryFn: () => api.listPublishedListings({ q }) });
+  // Don't feature a partner that has nothing to open yet (no website and no listings).
+  const partners = (featured.data ?? []).filter((b) => isSafeHttpUrl(b.website_url) || listings.data?.some((l) => l.brand_id === b.id));
   const ads = useLiveAds();
   const banners = (ads.data ?? []).filter((a) => a.kind === "home_banner");
   const featuredAds = (ads.data ?? []).filter((a) => a.kind === "featured_listing")
@@ -49,14 +52,14 @@ export default function MarketHome() {
         </section>
       )}
 
-      {!q && (
+      {!q && partners.length > 0 && (
         <section>
           <div className="mb-2 flex items-center gap-2">
             <h2 className="font-semibold">Featured Partners</h2>
             <SponsoredBadge />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {featured.data?.map((b) => (
+            {partners.map((b) => (
               <Link key={b.id} to={`/market/brand/${b.slug}`}
                 className="card flex gap-4 p-4 transition hover:shadow-md">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg font-bold text-brand-700">

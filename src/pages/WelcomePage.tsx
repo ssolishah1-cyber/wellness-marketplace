@@ -7,6 +7,7 @@ import {
 } from "@/lib/nutrition";
 import { ConditionPicker, FitnessPicker, FoodPrefPicker, type FitnessValue } from "@/components/health";
 import { SignInPrompt, useProfile } from "@/components/nutrition";
+import { TargetSources } from "@/components/sources";
 import { ErrorNote, Field, Spinner, useViewer } from "@/components/ui";
 import { fromDisplayWeight, ftInToCm, useUnits, weightUnit } from "@/lib/units";
 
@@ -176,6 +177,7 @@ function Wizard({ profile }: { profile: Profile }) {
             <p className="flex gap-2 rounded-xl bg-[#e8eee7] p-3 text-xs text-ink-2">
               <Info className="h-4 w-4 shrink-0" /> An estimate, not medical advice. If you're pregnant, breastfeeding or managing a medical condition, check your targets with a clinician.
             </p>
+            <TargetSources />
           </>
         )}
 
