@@ -7,8 +7,8 @@ A nutrition tracker with a reviewed wellness marketplace:
 - **Progress**: weight trend, weigh-ins, goal progress and the last 7 days of calories
 - **Profile**: goals, health focus & food preferences, workout settings, privacy settings, sign-in, questions sent to providers
 - **For you** (on Home): guidance for blood sugar, blood pressure, IBS, focus, and stress & sleep, with meal ideas matched to food preferences (`/health/:id`)
-- **Workouts**: a weekly home or gym plan built on the device from level, days per week, weight goal and health focus (`/workouts`), with photos and same-muscle swaps
-- **Exercise library**: 700+ exercises with photos from the open-source, public-domain [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), filtered and ranked for each person's level, equipment and health focus (`/workouts/library`)
+- **Workouts**: a weekly home or gym plan built on the device from level, days per week, weight goal and health focus (`/workouts`), with step-by-step instructions and same-muscle swaps
+- **Exercise library**: 180+ exercises with step-by-step instructions, written in-house (`content/exercises.txt`), filtered and ranked for each person's level, equipment and health focus (`/workouts/library`)
 - **Admin panel** (`/admin`): totals, clients (full record per client, CSV/JSON export, every view logged) & roles, review queue, listings, ads (featured listing, Market banner, category sponsor with views/clicks), vendors, brands, categories, Market analytics
 - **Market**: TriggerMD and XIMMD as labelled sponsored partners, plus approved businesses; vendor portal and admin review console
 
@@ -85,7 +85,7 @@ npm run e2e                  # browser test of the full vendor → admin → use
 npm run e2e:nutrition        # browser test of Home, Meals, Progress, Profile
 npm run build:site            # then serve dist-site and run:
 npm run e2e:launch           # setup wizard, legal pages, data download/delete, PWA, sign-in screens
-node tests/e2e-admin.mjs     # exercise library, plan photos and swaps, admin panel
+node tests/e2e-admin.mjs     # exercise library, plan steps and swaps, admin panel
 ```
 
 ## Demo videos
@@ -141,7 +141,7 @@ supabase/migrations/003_nutrition.sql     profiles & goals, food log, water, wei
 supabase/migrations/006_health_profile_and_workouts.sql  health focus (consent required), food prefs, fitness, workout log
 src/lib/nutrition/health.ts               condition guides, today's insight, meal ideas
 src/lib/fitness.ts                        weekly plan builder
-src/lib/exerciseDb.ts, public/exercises.json  open exercise library (scripts/fetch-exercises.mjs) and matching rules
+src/lib/exerciseDb.ts, public/exercises.json  our own exercise library (content/exercises.txt, scripts/build-exercises.mjs) and matching rules
 supabase/migrations/007_admin_panel.sql   admin totals, user list, roles, audit log
 src/lib/admin.ts, src/pages/admin/        admin panel
 docs/HANDOVER.md, docs/WHITE_LABEL.md, docs/WALKTHROUGH_VIDEO.md  handover, client copies, video outline

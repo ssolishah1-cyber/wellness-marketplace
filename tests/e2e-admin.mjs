@@ -14,12 +14,12 @@ p.on("pageerror", (e) => errors.push(e.message));
 p.on("console", (m) => m.type() === "error" && !/fonts\.g|net::ERR|Failed to load resource/.test(m.text()) && errors.push(m.text()));
 await p.goto(`${BASE}/workouts`); await p.waitForTimeout(1200);
 
-// ---- plan exercise: photos and swaps from the open library ----
+// ---- plan exercise: steps and swaps from our own library ----
 await p.locator('section[aria-label="This week"] button:not([aria-label*="Rest day"])').first().click(); await p.waitForTimeout(400);
 const first = p.locator('section ol li button[aria-expanded]').first();
 if (await first.count()) {
   await first.click(); await p.waitForTimeout(1500);
-  (await p.locator("figure img").count()) ? ok("plan exercise shows start/finish photos") : fail("no exercise photos");
+  (await p.locator("section ol li ol li").count()) ? ok("plan exercise shows steps") : fail("no exercise steps");
   (await p.getByText("Swap for a similar exercise").count()) ? ok("plan exercise offers swaps") : fail("no swaps");
 } else ok("rest day today (no session to expand)");
 
@@ -31,7 +31,7 @@ await p.getByRole("button", { name: "10 min" }).click();
 await p.getByRole("button", { name: "Start" }).click(); await p.waitForTimeout(1500);
 (await p.getByRole("heading", { name: "Abs & core workout" }).count()) && (await p.locator("ol > li.card").count()) === 4 ? ok("10-minute abs workout with 4 exercises") : fail("quick workout");
 await p.locator("ol > li.card button").first().click(); await p.waitForTimeout(300);
-(await p.locator("ol > li.card figure").count()) ? ok("quick workout shows photos and steps") : fail("no photos");
+(await p.locator("ol > li.card ol li").count()) ? ok("quick workout shows steps") : fail("no steps");
 (await p.getByText("Free Exercise DB").count()) === 0 ? ok("no third-party branding shown") : fail("third-party name visible");
 await p.getByRole("button", { name: "Mark as done" }).click(); await p.waitForTimeout(600);
 (await p.getByText("Done, nice work").count()) ? ok("quick workout logged") : fail("not logged");

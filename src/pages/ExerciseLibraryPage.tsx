@@ -4,7 +4,7 @@ import { ArrowLeft, Search, Sparkles } from "lucide-react";
 import { MUSCLE_GROUPS, rankExercises, type DbExercise } from "@/lib/exerciseDb";
 import { LEVEL_LABEL, PLACE_LABEL } from "@/lib/fitness";
 import { conditionGuide } from "@/lib/nutrition";
-import { ExercisePhoto, ExerciseSheet, cap, useExerciseDb } from "@/components/exercises";
+import { ExerciseIcon, ExerciseSheet, cap, useExerciseDb } from "@/components/exercises";
 import { SignInPrompt, useProfile } from "@/components/nutrition";
 import { ErrorNote, Spinner, useViewer } from "@/components/ui";
 
@@ -68,7 +68,7 @@ export default function ExerciseLibraryPage() {
             {results.slice(0, limit).map(({ e, fit }) => (
               <li key={e.id} className="min-w-0">
                 <button type="button" onClick={() => setShown({ e, why: fit.why })} className="card flex w-full items-center gap-3 p-2 text-left transition hover:border-brand-600">
-                  <ExercisePhoto path={e.images[0]} alt="" className="h-16 w-20 shrink-0 rounded-xl" />
+                  <ExerciseIcon category={e.category} className="h-12 w-12 shrink-0 rounded-xl" />
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-sm">{e.name}</b>
                     <span className="block truncate text-[11px] text-ink-muted">{cap(e.category)} · {cap(e.equipment)} · {e.primaryMuscles.map(cap).join(", ")}</span>

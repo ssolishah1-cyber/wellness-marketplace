@@ -1,0 +1,208 @@
+# Fitologika's own exercise library. Written in-house: do not paste text from other sites or datasets.
+# name | level (b/i) | type (s strength, c cardio, p jumping, t stretch) | equipment | force | mechanic | main muscles | other muscles | steps split by ;
+# After editing run: node scripts/build-exercises.mjs
+
+# ---- legs and glutes, no equipment ----
+Bodyweight squat | b | s | body only | push | compound | quadriceps | glutes, hamstrings | Stand with your feet about shoulder-width apart; Sit your hips back and bend your knees, as if reaching for a chair; Go only as low as feels comfortable, with your heels down; Press the floor away to stand tall
+Chair sit-to-stand | b | s | body only | push | compound | quadriceps | glutes | Sit near the front of a sturdy chair with your feet flat; Lean slightly forward and stand up without using your hands if you can; Lower yourself slowly until you are seated again
+Wall sit | b | s | body only | static | compound | quadriceps | glutes | Lean your back on a wall and walk your feet forward; Slide down until your thighs feel they are working; Hold and keep breathing normally; Slide back up to finish
+Reverse lunge | b | s | body only | push | compound | quadriceps | glutes, hamstrings | Stand tall, near a wall if you want support; Step one foot back and bend both knees; Push through your front foot to come back up; Swap legs
+Split squat | b | s | body only | push | compound | quadriceps | glutes | Take a long step forward and stay in that stance; Lower your back knee toward the floor; Rise by pressing through the front foot; Finish the set, then change sides
+Walking lunge | i | s | body only | push | compound | quadriceps | glutes, hamstrings | Step forward and lower until both knees are bent; Drive up and bring the back foot through into the next step; Keep your steps steady and your chest lifted
+Side lunge | b | s | body only | push | compound | adductors | quadriceps, glutes | Take a wide step to one side; Bend that knee and keep the other leg long; Push off to return to the middle; Repeat on the other side
+Curtsy lunge | i | s | body only | push | compound | glutes | quadriceps, abductors | Stand with your feet under your hips; Step one foot behind and across the other; Bend both knees a little, keeping your hips facing forward; Return and swap sides
+Step-up | b | s | body only | push | compound | quadriceps | glutes | Place one whole foot on a sturdy step; Lean in slightly and stand up on that leg; Step down slowly with control; Change legs when the set is done
+Glute bridge | b | s | body only | push | compound | glutes | hamstrings | Lie on your back with your knees bent and feet flat; Squeeze your glutes and raise your hips; Pause when your body makes a slope from knees to shoulders; Lower slowly
+Single-leg glute bridge | i | s | body only | push | compound | glutes | hamstrings, abdominals | Set up as for a glute bridge, then lift one foot off the floor; Press through the other foot to raise your hips; Keep both hips at the same height; Lower and repeat, then swap
+Marching glute bridge | b | s | body only | push | compound | glutes | abdominals, hamstrings | Raise your hips into a glute bridge; Lift one foot a few inches, then set it down; Lift the other foot; Keep your hips high and level as you march
+Donkey kick | b | s | body only | push | isolation | glutes | hamstrings | Start on your hands and knees; Keep one knee bent and press that foot toward the ceiling; Stop before your lower back arches; Lower and repeat, then swap legs
+Fire hydrant | b | s | body only | push | isolation | abductors | glutes | Start on your hands and knees; Keep your knee bent and lift it out to the side; Pause without leaning your body; Lower slowly and change sides after the set
+Side-lying leg raise | b | s | body only | push | isolation | abductors | glutes | Lie on your side with your legs long; Lift the top leg a comfortable height; Lower it slowly without letting it drop; Turn over and repeat
+Inner-thigh leg lift | b | s | body only | pull | isolation | adductors | | Lie on your side with the bottom leg straight; Place the top foot on the floor in front of you; Raise the bottom leg a few inches; Lower gently, then switch sides
+Standing calf raise | b | s | body only | push | isolation | calves | | Hold a wall or chair for balance; Rise onto the balls of your feet; Pause at the top; Lower your heels slowly
+Single-leg calf raise | i | s | body only | push | isolation | calves | | Stand on one foot next to a wall; Rise as high as you can on that foot; Lower with control; Swap feet after the set
+Heel slide curl | b | s | body only | pull | isolation | hamstrings | glutes | Lie on your back in socks on a smooth floor; Lift your hips slightly and slide your heels away; Drag your heels back toward you; Rest your hips down if you need a break
+Standing hamstring curl | b | s | body only | pull | isolation | hamstrings | | Hold the back of a chair; Bend one knee and bring the heel toward your bottom; Lower the foot slowly; Keep your knees side by side and swap after the set
+Good morning | b | s | body only | pull | compound | hamstrings | lower back, glutes | Stand with soft knees and hands on your hips; Push your hips back and tip forward with a long spine; Stop when you feel the back of your legs stretch; Squeeze your glutes to stand up
+
+# ---- legs and glutes, with equipment ----
+Goblet squat | b | s | dumbbell | push | compound | quadriceps | glutes, abdominals | Hold one dumbbell upright against your chest; Squat with your elbows inside your knees; Keep your chest lifted; Press through your whole foot to stand
+Dumbbell Romanian deadlift | b | s | dumbbell | pull | compound | hamstrings | glutes, lower back | Hold dumbbells in front of your thighs; Soften your knees and send your hips back; Let the weights travel close to your legs; Stand up when you feel a stretch
+Dumbbell reverse lunge | i | s | dumbbell | push | compound | quadriceps | glutes, hamstrings | Hold a dumbbell at each side; Step back and lower until both knees bend; Press through the front foot to stand; Alternate legs
+Dumbbell step-up | i | s | dumbbell | push | compound | quadriceps | glutes | Hold light dumbbells and face a sturdy step; Put one foot fully on the step; Stand up on it without pushing off the floor foot; Lower slowly
+Dumbbell sumo squat | b | s | dumbbell | push | compound | adductors | quadriceps, glutes | Stand wide with your toes turned out; Hold one dumbbell with both hands between your legs; Lower with your knees following your toes; Stand up and squeeze your glutes
+Dumbbell hip thrust | b | s | dumbbell | push | compound | glutes | hamstrings | Rest your upper back on a firm bench or sofa edge; Hold a dumbbell across your hips; Lift your hips until your body is level; Lower under control
+Dumbbell calf raise | b | s | dumbbell | push | isolation | calves | | Stand tall with a dumbbell in each hand; Lift your heels off the floor; Pause, then lower slowly
+Kettlebell deadlift | b | s | kettlebells | pull | compound | glutes | hamstrings, lower back | Stand with the kettlebell between your feet; Hinge at the hips and hold the handle with both hands; Brace your middle and stand up; Put it down by pushing your hips back
+Kettlebell swing | i | s | kettlebells | pull | compound | glutes | hamstrings, abdominals | Hinge and hold the kettlebell with both hands; Swing it back between your legs; Snap your hips forward so it floats to chest height; Let it fall back and fold at the hips again
+Kettlebell goblet squat | b | s | kettlebells | push | compound | quadriceps | glutes | Hold the kettlebell by the sides of its handle at chest height; Lower into a comfortable squat; Keep your heels down; Drive up to standing
+Banded side step | b | s | bands | push | isolation | abductors | glutes | Place a loop band above your knees; Bend your knees a little; Take small steps sideways, keeping the band tight; Step back the other way
+Banded glute bridge | b | s | bands | push | compound | glutes | abductors, hamstrings | Place a loop band just above your knees; Lie down with your feet flat; Raise your hips while pressing your knees outward; Lower slowly
+Ball hamstring curl | i | s | exercise ball | pull | compound | hamstrings | glutes, abdominals | Lie on your back with your heels on the ball; Lift your hips; Roll the ball toward you by bending your knees; Roll it away slowly with your hips still up
+Leg press | b | s | machine | push | compound | quadriceps | glutes, hamstrings | Sit with your back flat on the pad and feet hip-width apart; Release the safety and bend your knees slowly; Stop before your lower back lifts; Push away without locking your knees
+Leg extension | b | s | machine | push | isolation | quadriceps | | Adjust the pad so it rests above your ankles; Straighten your knees smoothly; Pause briefly; Lower with control
+Seated leg curl | b | s | machine | pull | isolation | hamstrings | | Line your knees up with the machine's pivot; Press the pad down by bending your knees; Return slowly without letting the weights drop
+Hip adduction machine | b | s | machine | pull | isolation | adductors | | Sit tall with your legs against the pads; Bring your knees together smoothly; Open again slowly within a comfortable range
+Hip abduction machine | b | s | machine | push | isolation | abductors | glutes | Sit tall with the pads outside your knees; Press your knees apart; Return slowly
+Seated calf raise | b | s | machine | push | isolation | calves | | Place the balls of your feet on the platform; Raise your heels; Pause, then lower until your calves stretch gently
+Barbell back squat | i | s | barbell | push | compound | quadriceps | glutes, hamstrings, lower back | Use a rack with the safety bars set; Rest the bar across your upper back, not your neck; Step back and squat with your chest up; Stand up strongly and return the bar to the rack
+Barbell Romanian deadlift | i | s | barbell | pull | compound | hamstrings | glutes, lower back | Stand holding the bar against your thighs; Push your hips back and keep the bar close; Stop around mid-shin or sooner; Stand by driving your hips forward
+Barbell hip thrust | i | s | barbell | push | compound | glutes | hamstrings | Sit with your upper back against a bench and a padded bar over your hips; Plant your feet and lift your hips; Hold for a moment at the top; Lower slowly
+Cable pull-through | b | s | cable | pull | compound | glutes | hamstrings | Face away from a low pulley and hold the rope between your legs; Walk forward to create tension; Fold at the hips, then stand tall; Let your hips do the work, not your arms
+
+# ---- chest ----
+Push-up | b | s | body only | push | compound | chest | triceps, shoulders, abdominals | Put your hands slightly wider than your shoulders; Make a straight line from head to heels; Bend your elbows to bring your chest near the floor; Push back up
+Knee push-up | b | s | body only | push | compound | chest | triceps, shoulders | Start on your knees with your hands under your shoulders; Keep your body straight from head to knees; Lower your chest; Press the floor away
+Wall push-up | b | s | body only | push | compound | chest | triceps, shoulders | Stand at arm's length from a wall with your palms on it; Bend your elbows and bring your chest closer; Push back until your arms are straight
+Incline push-up | b | s | body only | push | compound | chest | triceps, shoulders | Place your hands on a sturdy table or bench; Step back until your body is straight; Lower your chest to the edge; Push away smoothly
+Wide push-up | i | s | body only | push | compound | chest | shoulders, triceps | Set your hands wider than for a normal push-up; Lower with your middle braced; Stop if your shoulders feel pinched; Push up
+Dumbbell bench press | b | s | dumbbell | push | compound | chest | triceps, shoulders | Lie on a bench with a dumbbell in each hand above your chest; Lower them beside your chest; Press up until your arms are nearly straight
+Dumbbell floor press | b | s | dumbbell | push | compound | chest | triceps | Lie on the floor with your knees bent; Hold the dumbbells above your chest; Lower until your upper arms touch the floor; Press up again
+Incline dumbbell press | i | s | dumbbell | push | compound | chest | shoulders, triceps | Set a bench to a low slope; Press the dumbbells up over your upper chest; Lower them slowly to chest level
+Dumbbell chest fly | b | s | dumbbell | push | isolation | chest | shoulders | Lie on your back with light dumbbells above your chest; Keep a small bend in your elbows; Open your arms wide until you feel a mild stretch; Bring them together again
+Dumbbell squeeze press | b | s | dumbbell | push | compound | chest | triceps | Lie down and hold two dumbbells pressed against each other; Keep squeezing them together; Lower to your chest and press back up
+Banded chest press | b | s | bands | push | compound | chest | triceps, shoulders | Loop a band around your upper back and hold the ends; Press your hands straight out; Return slowly and keep the band under control
+Ball push-up | i | s | exercise ball | push | compound | chest | triceps, abdominals | Put your hands on the ball, braced against a wall if needed; Step your feet back; Lower your chest toward the ball; Push up while keeping the ball steady
+Medicine ball chest pass | b | s | medicine ball | push | compound | chest | triceps, shoulders | Stand a few feet from a solid wall; Hold a light ball at your chest; Push it straight at the wall; Catch it with soft elbows
+Machine chest press | b | s | machine | push | compound | chest | triceps, shoulders | Set the seat so the handles are level with your chest; Press forward smoothly; Return slowly without letting the weights touch
+Pec deck fly | b | s | machine | push | isolation | chest | | Sit with your back on the pad; Bring the handles together in front of you; Open slowly to a comfortable stretch
+Cable crossover | i | s | cable | push | isolation | chest | shoulders | Stand between two high pulleys with one foot forward; Sweep your hands down and together; Open your arms slowly with soft elbows
+Barbell bench press | i | s | barbell | push | compound | chest | triceps, shoulders | Lie with your eyes under the bar and your feet flat; Have someone spot you when the weight is challenging; Lower the bar to mid-chest; Press it back over your shoulders
+
+# ---- back ----
+Superman lift | b | s | body only | pull | isolation | lower back | glutes | Lie face down with your arms forward; Gently lift your arms and legs a little; Look at the floor so your neck stays long; Lower slowly
+Bird dog | b | s | body only | pull | compound | lower back | abdominals, glutes | Start on your hands and knees; Reach one arm forward and the opposite leg back; Keep your hips level; Return and change sides
+Prone Y raise | b | s | body only | pull | isolation | traps | shoulders, middle back | Lie face down with your arms overhead in a Y shape; Point your thumbs up and lift your arms slightly; Lower them slowly
+Prone W squeeze | b | s | body only | pull | isolation | middle back | shoulders, traps | Lie face down with your elbows bent by your sides; Lift your hands and elbows a little; Squeeze your shoulder blades together; Relax down
+Swimmer | b | s | body only | pull | compound | lower back | glutes, shoulders | Lie face down with your arms forward; Lift one arm and the opposite leg; Switch sides at a slow, even pace
+Pull-up | i | s | other | pull | compound | lats | biceps, middle back | Hang from a secure bar with your palms facing away; Draw your elbows down to lift your chest toward the bar; Lower all the way with control
+Inverted row | i | s | other | pull | compound | middle back | biceps, lats | Lie under a secure bar set at waist height; Hold it and straighten your body; Pull your chest to the bar; Lower slowly
+Dumbbell one-arm row | b | s | dumbbell | pull | compound | lats | middle back, biceps | Rest one hand on a bench or chair; Let the dumbbell hang from the other hand; Pull it toward your hip; Lower slowly, then swap sides
+Dumbbell bent-over row | b | s | dumbbell | pull | compound | middle back | lats, biceps | Hold two dumbbells and fold forward with a flat back; Pull your elbows up and back; Squeeze your shoulder blades; Lower the weights
+Dumbbell pullover | b | s | dumbbell | pull | isolation | lats | chest | Lie on your back and hold one dumbbell above your chest; Take it back over your head with soft elbows; Stop before your back arches; Bring it over your chest again
+Dumbbell shrug | b | s | dumbbell | pull | isolation | traps | | Stand with a dumbbell in each hand; Lift your shoulders straight up; Pause, then lower slowly
+Dumbbell reverse fly | b | s | dumbbell | pull | isolation | middle back | shoulders, traps | Fold forward from the hips with light dumbbells; Raise your arms out to the sides; Lead with your elbows; Lower gently
+Banded row | b | s | bands | pull | compound | middle back | lats, biceps | Sit with your legs out and the band around your feet; Pull the ends toward your waist; Sit tall and squeeze your back; Let the band return slowly
+Band pull-apart | b | s | bands | pull | isolation | middle back | shoulders | Hold a band at chest height with straight arms; Stretch it by moving your hands apart; Return slowly
+Banded lat pulldown | b | s | bands | pull | compound | lats | biceps | Fix a band securely above a closed door or bar; Kneel and hold the ends; Pull your elbows down to your sides; Let your arms rise slowly
+Kettlebell row | b | s | kettlebells | pull | compound | middle back | lats, biceps | Place one hand on a bench and fold forward; Pull the kettlebell up beside your ribs; Lower it slowly; Change sides
+Lat pulldown | b | s | cable | pull | compound | lats | biceps, middle back | Hold the bar a little wider than your shoulders; Bring it down toward your upper chest; Avoid leaning far back; Let it rise slowly
+Seated cable row | b | s | cable | pull | compound | middle back | lats, biceps | Sit tall with a slight bend in your knees; Pull the handle to your stomach; Reach forward slowly without rounding your back
+Straight-arm pulldown | b | s | cable | pull | isolation | lats | triceps | Stand facing a high pulley; Keep your arms long and press the bar to your thighs; Let it rise to shoulder height
+Machine row | b | s | machine | pull | compound | middle back | lats, biceps | Set the chest pad so you can just reach the handles; Pull your elbows back; Return slowly
+Back extension | b | s | other | pull | isolation | lower back | glutes, hamstrings | Set the pad just below your hip bones; Lower your upper body with a long spine; Rise until your body is straight, and no further
+Barbell bent-over row | i | s | barbell | pull | compound | middle back | lats, biceps, lower back | Hold the bar and hinge forward with a flat back; Pull it to your lower ribs; Lower it without jerking
+Barbell deadlift | i | s | barbell | pull | compound | lower back | glutes, hamstrings, traps | Stand with the bar over the middle of your feet; Grip it, flatten your back and brace; Push the floor away and stand up; Lower by sending your hips back first
+
+# ---- shoulders ----
+Pike push-up | i | s | body only | push | compound | shoulders | triceps | Make an upside-down V with your hands and feet on the floor; Bend your elbows and lower the top of your head; Press back up
+Wall slide | b | s | body only | push | compound | shoulders | middle back, traps | Stand with your back and forearms against a wall; Slide your arms up as far as is comfortable; Slide back down slowly
+Arm circles | b | s | body only | push | isolation | shoulders | | Lift your arms out to the sides; Draw small circles forward; After half the set, circle backward
+Plank shoulder tap | i | s | body only | push | compound | shoulders | abdominals, chest | Hold the top of a push-up with your feet wide; Touch one shoulder with the opposite hand; Keep your hips still and switch
+Prone T raise | b | s | body only | pull | isolation | shoulders | middle back | Lie face down with your arms out to the sides; Turn your thumbs up and lift your arms slightly; Lower them slowly
+Dumbbell shoulder press | b | s | dumbbell | push | compound | shoulders | triceps | Hold the dumbbells at shoulder height; Press them overhead without arching your back; Lower to your shoulders
+Arnold press | i | s | dumbbell | push | compound | shoulders | triceps | Start with the dumbbells at your chest and palms facing you; Turn your palms forward as you press up; Reverse the turn on the way down
+Dumbbell lateral raise | b | s | dumbbell | push | isolation | shoulders | | Hold light dumbbells at your sides; Raise your arms out to shoulder height; Lower slowly without swinging
+Dumbbell front raise | b | s | dumbbell | push | isolation | shoulders | | Hold the dumbbells in front of your thighs; Lift them to shoulder height; Lower with control
+Seated rear-delt raise | b | s | dumbbell | pull | isolation | shoulders | middle back | Sit on a chair and fold forward over your thighs; Lift light dumbbells out to the sides; Lower slowly
+Dumbbell upright row | i | s | dumbbell | pull | compound | shoulders | traps, biceps | Hold the dumbbells in front of you; Lift your elbows to just below shoulder height; Stop if you feel any pinching; Lower slowly
+Banded overhead press | b | s | bands | push | compound | shoulders | triceps | Stand on the middle of a band and hold the ends at your shoulders; Press overhead; Return slowly
+Banded lateral raise | b | s | bands | push | isolation | shoulders | | Stand on a band with the ends in your hands; Raise your arms to the sides; Lower against the pull of the band
+Kettlebell press | i | s | kettlebells | push | compound | shoulders | triceps, abdominals | Rest the kettlebell against your forearm at shoulder height; Brace your middle and press it up; Bring it down the same way; Change arms
+Machine shoulder press | b | s | machine | push | compound | shoulders | triceps | Set the seat so the handles are at shoulder height; Push up smoothly; Lower without dropping the weight
+Cable face pull | b | s | cable | pull | compound | shoulders | middle back, traps | Set a rope at face height; Pull it toward your face with your elbows high; Pause and return slowly
+Barbell overhead press | i | s | barbell | push | compound | shoulders | triceps, abdominals | Hold the bar at your collarbones; Tighten your glutes and middle; Press the bar up, moving your head back slightly to clear it; Lower to your collarbones
+
+# ---- arms ----
+Chair dip | i | s | body only | push | compound | triceps | chest, shoulders | Place your hands on the edge of a sturdy chair against a wall; Slide your hips off the front; Bend your elbows a comfortable amount; Push back up
+Close-hand push-up | i | s | body only | push | compound | triceps | chest, shoulders | Set your hands under your shoulders; Keep your elbows close as you lower; Press up; Drop to your knees if you need to
+Close-hand wall push-up | b | s | body only | push | compound | triceps | chest, shoulders | Face a wall with your hands close together at chest height; Bend your elbows down along your sides; Push back to the start
+Floor triceps press | b | s | body only | push | isolation | triceps | shoulders | Sit with your knees bent and hands on the floor behind you; Bend your elbows slightly; Straighten them to lift your chest again
+Towel curl | b | s | body only | pull | isolation | biceps | forearms | Sit and loop a towel under one foot, holding both ends; Pull up while your leg gently pushes down; Let your arms straighten slowly; Change legs halfway
+Fist squeeze | b | s | body only | pull | isolation | forearms | | Hold your arms out in front; Close your hands tightly; Open them wide and spread your fingers
+Dumbbell biceps curl | b | s | dumbbell | pull | isolation | biceps | forearms | Stand with your palms facing forward; Bend your elbows to lift the weights; Keep your upper arms still; Lower slowly
+Hammer curl | b | s | dumbbell | pull | isolation | biceps | forearms | Hold the dumbbells with your palms facing each other; Curl them toward your shoulders; Lower without swinging
+Concentration curl | b | s | dumbbell | pull | isolation | biceps | | Sit and rest one elbow on your inner thigh; Curl the dumbbell up; Lower all the way; Change arms
+Dumbbell triceps kickback | b | s | dumbbell | push | isolation | triceps | | Fold forward with your elbows by your sides; Straighten your arms behind you; Bend your elbows again without moving your upper arms
+Overhead triceps extension | b | s | dumbbell | push | isolation | triceps | | Hold one dumbbell overhead with both hands; Bend your elbows to lower it behind your head; Straighten your arms
+Lying triceps extension | b | s | dumbbell | push | isolation | triceps | | Lie on your back with the dumbbells above your shoulders; Bend only your elbows to lower the weights beside your head; Straighten your arms
+Dumbbell wrist curl | b | s | dumbbell | pull | isolation | forearms | | Rest your forearms on your thighs with your palms up; Let your wrists bend down; Curl the weights up with your wrists only
+Banded biceps curl | b | s | bands | pull | isolation | biceps | | Stand on a band and hold the ends; Curl your hands to your shoulders; Lower slowly
+Banded triceps pressdown | b | s | bands | push | isolation | triceps | | Fix a band securely above you; Keep your elbows at your sides; Push your hands down until your arms are straight; Return slowly
+Cable triceps pressdown | b | s | cable | push | isolation | triceps | | Stand facing a high pulley with your elbows tucked in; Press the bar down; Let it rise until your forearms are level
+Cable biceps curl | b | s | cable | pull | isolation | biceps | forearms | Stand facing a low pulley; Curl the bar toward your chest; Lower without leaning back
+Barbell curl | i | s | barbell | pull | isolation | biceps | forearms | Hold the bar with your palms up; Curl it without rocking your body; Lower slowly
+
+# ---- core ----
+Plank | b | s | body only | static | compound | abdominals | shoulders, glutes | Rest on your forearms and toes, or your knees; Make one long line with your body; Hold while breathing evenly
+Side plank | i | s | body only | static | compound | abdominals | shoulders, abductors | Lie on your side with your forearm under your shoulder; Lift your hips; Hold and breathe; Change sides
+Dead bug | b | s | body only | push | compound | abdominals | | Lie on your back with your arms up and knees over your hips; Lower one arm and the opposite leg; Keep your lower back on the floor; Return and swap
+Crunch | b | s | body only | pull | isolation | abdominals | | Lie down with your knees bent; Rest your fingertips beside your head; Curl your shoulders off the floor; Lower slowly
+Reverse crunch | b | s | body only | pull | isolation | abdominals | | Lie on your back with your knees over your hips; Curl your hips up slightly; Lower them without swinging your legs
+Bicycle crunch | b | s | body only | pull | compound | abdominals | | Lie on your back with your knees lifted; Turn one shoulder toward the opposite knee; Stretch the other leg away; Switch sides slowly
+Heel tap | b | s | body only | pull | isolation | abdominals | | Lie with your knees bent and your arms by your sides; Lift your shoulders slightly; Reach side to side toward your heels
+Toe tap | b | s | body only | push | isolation | abdominals | | Lie on your back with both knees over your hips; Lower one foot to touch the floor; Bring it back and lower the other
+Standing knee-to-elbow | b | s | body only | pull | compound | abdominals | quadriceps | Stand tall with your hands by your ears; Lift one knee and turn the opposite elbow toward it; Stand tall and change sides
+Standing side bend | b | s | body only | pull | isolation | abdominals | lower back | Stand with one hand behind your head; Lean gently to the other side; Use your waist to stand up straight; Swap sides after the set
+Mountain climber | i | s | body only | pull | compound | abdominals | shoulders, quadriceps | Hold the top of a push-up; Bring one knee toward your chest; Switch legs at a pace you can control
+Russian twist | i | s | body only | pull | isolation | abdominals | | Sit with your knees bent and lean back slightly; Turn your chest to one side, then the other; Keep your back long
+Leg raise | i | s | body only | pull | isolation | abdominals | quadriceps | Lie on your back with your legs up; Lower them only as far as your back stays flat; Lift them again
+Ball crunch | b | s | exercise ball | pull | isolation | abdominals | | Sit on the ball and walk forward until it supports your lower back; Curl your shoulders up; Lower slowly
+Ball rollout | i | s | exercise ball | pull | compound | abdominals | shoulders, lats | Kneel with your forearms on the ball; Roll it forward while your body stays straight; Pull it back with your middle
+Medicine ball twist | b | s | medicine ball | pull | isolation | abdominals | | Sit tall with a light ball at your chest; Turn to one side, then the other; Move slowly and keep both hips down
+Cable woodchop | b | s | cable | pull | compound | abdominals | shoulders | Stand side-on to a high pulley; Pull the handle down and across your body; Let your hips turn with you; Return slowly and swap sides
+
+# ---- full-body strength ----
+Squat to overhead press | b | s | dumbbell | push | compound | quadriceps | shoulders, glutes, triceps | Hold light dumbbells at your shoulders; Squat down; Stand up and press the weights overhead; Bring them back to your shoulders
+Bear crawl hold with step | i | s | body only | push | compound | abdominals | shoulders, quadriceps | Start on your hands and knees and lift your knees slightly; Step one hand and the opposite foot forward; Take a few steps, then go back
+Inchworm | b | s | body only | push | compound | abdominals | hamstrings, shoulders | Fold forward and put your hands on the floor, bending your knees as needed; Walk your hands out to a plank; Walk them back and stand up
+Farmer carry | b | s | dumbbell | pull | compound | forearms | traps, abdominals | Hold a dumbbell in each hand and stand tall; Walk slowly with short steps; Put the weights down safely when the time is up
+
+# ---- cardio ----
+Brisk walk | b | c | body only | - | - | quadriceps | calves, glutes | Walk fast enough to breathe harder but still talk; Let your arms swing; Slow down for the last minute
+March in place | b | c | body only | - | - | quadriceps | abdominals | Stand tall and lift one knee at a time; Swing your arms; Lift your knees higher to make it harder
+Side step and reach | b | c | body only | - | - | abductors | shoulders | Step to one side and bring your feet together; Reach your arms up or out as you step; Go back the other way
+Low-impact jack | b | c | body only | - | - | abductors | shoulders, calves | Step one foot out as your arms go up; Step in as your arms come down; Change sides and find a rhythm
+Standing punch | b | c | body only | - | - | shoulders | abdominals, triceps | Stand with one foot slightly forward and your hands up; Punch forward with one arm at a time; Turn your hips gently and keep your elbows soft
+Heel dig | b | c | body only | - | - | hamstrings | quadriceps | Tap one heel on the floor in front of you; Bring it back and tap the other; Add arm curls for more effort
+Stair climb | b | c | body only | - | - | glutes | quadriceps, calves | Walk up the stairs at a steady pace; Use the handrail if you need it; Walk down carefully to recover
+Dance freestyle | b | c | body only | - | - | quadriceps | calves, abdominals | Play music you enjoy; Keep your feet moving the whole time; Take smaller steps whenever you need a rest
+Seated march | b | c | body only | - | - | quadriceps | abdominals | Sit tall near the front of a sturdy chair; Lift one knee, then the other; Swing your arms to raise your heart rate
+Walk and jog intervals | b | c | body only | - | - | quadriceps | calves, hamstrings | Walk for a few minutes to warm up; Jog gently for one minute; Walk for two minutes and repeat
+Treadmill walk | b | c | machine | - | - | quadriceps | calves, glutes | Clip on the safety key; Start slowly and increase the speed until you breathe harder; Add a small slope for more work; Slow down before you stop
+Stationary bike | b | c | machine | - | - | quadriceps | hamstrings, calves | Set the seat so your knee stays slightly bent at the bottom; Pedal easily to warm up; Add resistance until it feels moderate
+Elliptical trainer | b | c | machine | - | - | quadriceps | glutes, shoulders | Step on and hold the handles; Move in a smooth, even stride; Raise the resistance a little at a time
+Rowing machine | b | c | machine | - | - | middle back | quadriceps, hamstrings | Push with your legs first; Lean back slightly and pull the handle to your ribs; Straighten your arms, then bend your knees to slide forward
+
+# ---- jumping ----
+Jumping jack | i | p | body only | push | compound | calves | shoulders, abductors | Jump your feet apart as your arms go up; Jump them together as your arms come down; Land softly
+Squat jump | i | p | body only | push | compound | quadriceps | glutes, calves | Lower into a small squat; Jump straight up; Land quietly with bent knees and reset
+High knees | i | p | body only | push | compound | quadriceps | calves, abdominals | Run in place and bring your knees up; Stay light on the balls of your feet; Pump your arms
+Skater hop | i | p | body only | push | compound | glutes | abductors, quadriceps | Hop sideways onto one foot; Let the other foot sweep behind you; Steady yourself, then hop back
+Jump rope | i | p | other | push | compound | calves | shoulders, quadriceps | Turn the rope with your wrists; Make small, quick jumps; Rest whenever your form slips
+Burpee | i | p | body only | push | compound | quadriceps | chest, shoulders, abdominals | Put your hands on the floor and step or jump back to a plank; Bring your feet back in; Stand up and finish with a small jump
+
+# ---- stretching and mobility ----
+Cat-cow | b | t | body only | static | - | lower back | abdominals, middle back | Start on your hands and knees; Breathe in and let your chest open; Breathe out and round your back; Move slowly with each breath
+Child's pose | b | t | body only | static | - | lower back | lats, glutes | Kneel and sit back toward your heels; Reach your arms forward and rest your head; Breathe into your back
+Hip flexor stretch | b | t | body only | static | - | quadriceps | glutes | Kneel on one knee with the other foot in front; Tuck your hips under and ease forward; Hold, then change sides
+Seated hamstring stretch | b | t | body only | static | - | hamstrings | lower back | Sit with one leg straight and the other bent; Lean forward from your hips; Hold where the stretch is mild; Swap legs
+Standing quad stretch | b | t | body only | static | - | quadriceps | | Hold a wall and bend one knee behind you; Hold your ankle or trouser leg; Keep your knees close together; Change legs
+Calf stretch at the wall | b | t | body only | static | - | calves | | Put your hands on a wall and step one foot back; Press the back heel down; Hold, then change legs
+Figure-four stretch | b | t | body only | static | - | glutes | abductors | Lie on your back and cross one ankle over the other thigh; Draw the lower leg toward you; Breathe slowly, then swap
+Butterfly stretch | b | t | body only | static | - | adductors | | Sit with the soles of your feet together; Let your knees relax outward; Sit tall and lean forward a little if it feels good
+Knees-to-chest stretch | b | t | body only | static | - | lower back | glutes | Lie on your back; Hug both knees toward your chest; Rock gently or stay still as you breathe
+Lying spinal twist | b | t | body only | static | - | lower back | abdominals, glutes | Lie on your back with your knees bent; Let both knees lower to one side; Keep your shoulders relaxed; Change sides
+Cobra stretch | b | t | body only | static | - | abdominals | lower back | Lie face down with your hands near your shoulders; Lift your chest a small amount; Keep your hips on the floor and your shoulders down
+Doorway chest stretch | b | t | body only | static | - | chest | shoulders | Rest your forearms on either side of a doorway; Step one foot forward until your chest stretches; Hold and breathe
+Cross-body shoulder stretch | b | t | body only | static | - | shoulders | middle back | Bring one arm across your chest; Support it with the other arm; Keep your shoulder low; Change arms
+Overhead triceps stretch | b | t | body only | static | - | triceps | shoulders, lats | Reach one arm up and bend the elbow; Guide the elbow gently with your other hand; Swap arms
+Neck side stretch | b | t | body only | static | - | traps | neck | Sit tall and tip one ear toward your shoulder; Let the other shoulder drop; Do not pull on your head; Change sides
+Seated side stretch | b | t | body only | static | - | lats | abdominals | Sit tall and reach one arm over your head; Lean to the opposite side; Breathe into your ribs, then switch
+Wrist and forearm stretch | b | t | body only | static | - | forearms | | Straighten one arm with the palm facing out; Draw your fingers back gently; Turn the palm down and repeat; Change hands
+Upper-back hug | b | t | body only | static | - | middle back | shoulders | Wrap your arms around yourself; Round your upper back softly; Breathe in between your shoulder blades
+Open-book rotation | b | t | body only | static | - | middle back | chest | Lie on your side with your knees bent and arms forward; Open your top arm toward the other side; Follow your hand with your eyes; Return and repeat
+Legs up the wall | b | t | body only | static | - | hamstrings | lower back | Sit sideways by a wall and swing your legs up; Rest your arms by your sides; Breathe slowly for as long as is comfortable
+Ankle circles | b | t | body only | static | - | calves | | Lift one foot off the floor; Draw slow circles with your toes; Change direction, then feet
+Foam roll calves | b | t | foam roll | static | - | calves | | Sit with one calf on the roller; Roll slowly from ankle to just below the knee; Avoid rolling over the joint itself
+Foam roll upper back | b | t | foam roll | static | - | middle back | lats | Lie with the roller across your upper back; Support your head with your hands; Roll slowly between your shoulder blades and mid-back

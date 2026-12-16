@@ -39,5 +39,5 @@ Add the Lucide icon to `CATEGORY_ICONS` in `src/components/ui.tsx`; it then appe
 ### A new admin statistic
 Add it to `admin_app_stats()` in a new migration (keep it a total; hide anything under 5 that concerns health), to `AppStats` in `src/lib/admin.ts` (live and demo), and show it in `AdminOverview.tsx`.
 
-### Refreshing the exercise library
-Change the commit in `scripts/fetch-exercises.mjs` and `src/lib/exerciseDb.ts`, run `node scripts/fetch-exercises.mjs`, then `npm test` (it checks every plan exercise still links to a real entry).
+### Changing the exercise library
+Edit `content/exercises.txt` (write the steps yourself; never paste text or photos from other sites or datasets), run `node scripts/build-exercises.mjs`, then `npm test` (it checks every plan exercise still links to a real entry).

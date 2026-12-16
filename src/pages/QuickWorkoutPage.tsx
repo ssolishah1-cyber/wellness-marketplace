@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Check, ChevronDown, Clock, Shuffle } from "lucide-react";
 import { AREAS, DURATIONS, areaLabel, buildQuickWorkout, type AreaId } from "@/lib/quickWorkout";
 import { isoDay, nutrition } from "@/lib/nutrition";
-import { ExercisePhotos, cap, useExerciseDb } from "@/components/exercises";
+import { cap, useExerciseDb } from "@/components/exercises";
 import { SignInPrompt, useProfile } from "@/components/nutrition";
 import { ErrorNote, Spinner, useViewer } from "@/components/ui";
 import { useToast } from "@/components/Toast";
@@ -57,7 +57,6 @@ export default function QuickWorkoutPage() {
                   </button>
                   {open === e.id && (
                     <div className="grid gap-2.5 border-t border-[#d8e2d9] p-3 text-sm text-ink-2">
-                      <ExercisePhotos images={e.images} name={e.name} />
                       {why[0] && <p className="text-xs font-semibold text-brand-700">{why[0]}</p>}
                       <ol className="list-decimal space-y-1 pl-5">{e.instructions.map((s) => <li key={s}>{s}</li>)}</ol>
                     </div>

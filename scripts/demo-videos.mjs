@@ -122,9 +122,9 @@ const VIDEOS = [
     ],
   },
   {
-    id: "3-fitness", persona: "member", title: "Workouts made for you", subtitle: "Build a workout, weekly plan, 700+ exercises",
+    id: "3-fitness", persona: "member", title: "Workouts made for you", subtitle: "Build a workout, weekly plan, 180+ exercises",
     scenes: [
-      { say: "Let's look at Fitness: workouts made for you.", act: async (p) => { await p.goto(titleCard("Workouts made for you", "Build a workout, weekly plan, 700+ exercises")); } },
+      { say: "Let's look at Fitness: workouts made for you.", act: async (p) => { await p.goto(titleCard("Workouts made for you", "Build a workout, weekly plan, 180+ exercises")); } },
       { say: "The Fitness tab is your training hub. Start with Build a workout: choose a body area and how much time you have.", act: async (p) => { await go(p, "/workouts"); } },
       { say: "For example, abs and core in ten minutes.", act: async (p) => {
         const b = p.locator('section[aria-label="Build a workout"]');
@@ -133,7 +133,7 @@ const VIDEOS = [
       { say: "Fitologika picks the exercises for your level, your equipment and your health focus.", act: async (p) => {
         await tap(p.getByRole("button", { name: "Start" })); await pause(1500);
       } },
-      { say: "Every exercise has start and finish photos, and clear step by step instructions.", act: async (p) => {
+      { say: "Every exercise has clear step by step instructions.", act: async (p) => {
         await tap(p.locator("ol > li.card button").first()); await pause(1500);
       } },
       { say: "Want a different mix? Tap shuffle.", act: async (p) => {
@@ -148,7 +148,7 @@ const VIDEOS = [
         await tap(p.locator('section[aria-label="This week"] button:not([aria-label*="Rest day"])').first());
         await scrollTo(p, 'section[aria-label="This week"]');
       } },
-      { say: "And the exercise library has more than seven hundred exercises to search and browse.", act: async (p) => {
+      { say: "And the exercise library has more than one hundred and eighty exercises to search and browse.", act: async (p) => {
         await tap(p.getByRole("link", { name: /Exercise library/ })); await pause(1200);
         await type(p.locator("#ex-search"), "squat"); await pause(800);
       } },

@@ -16,7 +16,7 @@ export const PLANS: Plan[] = [
   { id: "starter_nutrition", tier: "Starter", name: "Starter · Nutrition", monthly: 9.99, features: ["nutrition"],
     perks: ["Meal log, calories and macros", "Daily coach tips", "Meal ideas for your diet", "Water and weight tracking"] },
   { id: "starter_fitness", tier: "Starter", name: "Starter · Fitness", monthly: 9.99, features: ["fitness"],
-    perks: ["Weekly workout plan", "Build-a-workout for any area", "700+ exercises with photos", "Home or gym"] },
+    perks: ["Weekly workout plan", "Build-a-workout for any area", "180+ step-by-step exercises", "Home or gym"] },
   { id: "visionary", tier: "Visionary", name: "Visionary", monthly: 19.99, features: ["nutrition", "fitness"],
     perks: ["Everything in Nutrition", "Everything in Fitness", "Tailored to your health focus"] },
   { id: "max", tier: "Max", name: "Max", monthly: 29.99, features: ["nutrition", "fitness", "education"],

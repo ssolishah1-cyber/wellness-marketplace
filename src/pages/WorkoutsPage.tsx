@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, ChevronDown, ChevronRight, Clock, Dumbbell, HeartPulse, Info, Library, SlidersHorizontal, Wind } from "lucide-react";
 import { isoDay, nutrition, weekOf, type Profile } from "@/lib/nutrition";
 import { alternativesFor, type DbExercise } from "@/lib/exerciseDb";
-import { ExercisePhoto, ExercisePhotos, ExerciseSheet, useExerciseDb } from "@/components/exercises";
+import { ExerciseIcon, ExerciseSheet, useExerciseDb } from "@/components/exercises";
 import { LEVEL_LABEL, PLACE_LABEL, weekdayOf, weeklyPlan, type Session } from "@/lib/fitness";
 import { AREAS, DURATIONS, recommendedAreas, type AreaId } from "@/lib/quickWorkout";
 import type { ConditionId } from "@/lib/nutrition";
@@ -79,7 +79,7 @@ export default function WorkoutsPage() {
 
       <Link to="/workouts/library" className="card flex items-center gap-3 p-4 transition hover:border-brand-600">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-700 text-white"><Library className="h-5 w-5" /></span>
-        <span className="flex-1"><b className="block">Exercise library</b><span className="text-xs text-ink-muted">700+ exercises with photos and step-by-step instructions</span></span>
+        <span className="flex-1"><b className="block">Exercise library</b><span className="text-xs text-ink-muted">180+ exercises with step-by-step instructions</span></span>
         <ChevronRight className="h-5 w-5 text-ink-muted" />
       </Link>
 
@@ -125,7 +125,6 @@ function SessionCard({ session: s, day, done, future, profile }: { session: Sess
             </button>
             {open === e.id && (
               <div className="grid gap-2.5 border-t border-[#d8e2d9] p-3 text-sm text-ink-2">
-                {e.dbId && <ExercisePhotos images={[`${e.dbId}/0.jpg`, `${e.dbId}/1.jpg`]} name={e.name} />}
                 <ol className="list-decimal space-y-1 pl-5">{e.how.map((h) => <li key={h}>{h}</li>)}</ol>
                 {e.easier && <p className="text-xs"><b>Easier:</b> {e.easier}</p>}
                 {e.muscles && <Alternatives muscles={e.muscles} excludeId={e.dbId} profile={profile} />}
@@ -154,7 +153,7 @@ function Alternatives({ muscles, excludeId, profile }: { muscles: string[]; excl
       <span className="text-xs font-semibold text-ink">Swap for a similar exercise</span>
       {alts.map(({ e, fit }) => (
         <button key={e.id} type="button" onClick={() => setShown({ e, why: fit.why })} className="flex items-center gap-2.5 rounded-xl border border-[#d8e2d9] p-1.5 text-left hover:border-brand-600">
-          <ExercisePhoto path={e.images[0]} alt="" className="h-10 w-12 shrink-0 rounded-lg" />
+          <ExerciseIcon category={e.category} className="h-10 w-10 shrink-0 rounded-lg" />
           <span className="flex-1 text-[13px] font-semibold">{e.name}</span>
           <ChevronRight className="h-4 w-4 text-ink-muted" />
         </button>

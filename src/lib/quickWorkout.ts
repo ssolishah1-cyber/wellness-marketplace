@@ -2,7 +2,7 @@ import { exerciseFit, rankExercises, type DbExercise } from "@/lib/exerciseDb";
 import type { ConditionId, FitnessLevel, WorkoutPlace } from "@/lib/nutrition/types";
 
 // "Build a workout": the person picks a body area and a time, and we pull a
-// session from the 741-exercise library, filtered for their level, place and
+// session from the exercise library, filtered for their level, place and
 // health focus (the same safety rules as everywhere else).
 
 export type AreaId = "full" | "abs" | "arms" | "chest" | "back" | "shoulders" | "legs" | "glutes" | "cardio" | "stretch";

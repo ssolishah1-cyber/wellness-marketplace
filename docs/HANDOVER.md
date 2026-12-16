@@ -11,7 +11,7 @@ For Dr. Ben Israel (owner). Soli keeps access as a team member only.
 | Database, sign-in, image storage | Supabase organization **POWERVATE LLC** (Pro), project `wellness-jumpstart` (`jtcyamvlxwotatgcrozj`, US East) | Dr. Ben (Owner) |
 | iPhone and Android builds | Codemagic (to be set up, see `docs/APP_STORE_LAUNCH.md`) | Dr. Ben (Owner) |
 | App Store and Google Play listings | Apple Developer and Google Play Console accounts under the publishing company | Dr. Ben (Account Holder) |
-| Exercise library | Open-source Free Exercise DB, public domain, copied into the app (`public/exercises.json`) | No account needed |
+| Exercise library | Written in-house (`content/exercises.txt`), built into the app (`public/exercises.json`) | No account needed |
 
 ## 2. Transfer ownership (do these in order)
 
@@ -37,7 +37,7 @@ Use invitations, never shared passwords. Each step takes a few minutes.
 Phone app (Capacitor: iPhone + Android)  ┐
 Web app (/app on Vercel)                 ├─► Supabase: sign-in, Postgres with row-level security, image storage
                                          ┘
-Exercise library and photos ─► Free Exercise DB (public domain, pinned version)
+Exercise library ─► our own text, built into the app
 Market listings ─► partner websites (TriggerMD, XIMMD, approved vendors) with utm tags, never personal data
 ```
 
@@ -64,4 +64,4 @@ Market listings ─► partner websites (TriggerMD, XIMMD, approved vendors) wit
 - **Approve a business or listing:** Admin panel → Review queue / Vendors.
 - **Edit TriggerMD or XIMMD details:** Admin panel → Brands.
 - **Release an app update:** push to `main`, then start the `ios-release` and `android-release` workflows in Codemagic.
-- **Refresh the exercise library:** update the commit in `scripts/fetch-exercises.mjs` and `src/lib/exerciseDb.ts`, run `node scripts/fetch-exercises.mjs`, commit.
+- **Change the exercise library:** edit `content/exercises.txt`, run `node scripts/build-exercises.mjs`, commit.

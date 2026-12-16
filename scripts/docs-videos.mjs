@@ -126,11 +126,11 @@ const VIDEOS = [
         <div style="margin-top:26px">${box("Supabase: the engine behind everything", "Database, sign-in and passwords, image storage, and small server functions. Every screen reads and writes its data here, directly and securely.", true)}</div>`,
         say: "Here's how the pieces connect. The code lives on GitHub. From there, Vercel builds and hosts the website, and updates it automatically about two minutes after every change. Codemagic builds the iPhone app in the cloud and uploads it to Apple, where each version is reviewed before release. Behind all of them sits Supabase, the engine. It's the database, the sign-in system with passwords and email confirmation, the image storage, and a couple of small server functions. Every screen in the app reads and writes its data from Supabase." },
       { title: "Supporting services", bullets: [
-          "<b>Exercise library:</b> 741 exercises with photos, built into the app (public domain, no fees)",
+          "<b>Exercise library:</b> 180+ exercises with steps, written in-house and built into the app",
           "<b>Email:</b> Supabase's built-in email today; <b>Resend</b> recommended for real volume",
           "<b>Payments:</b> Apple and Google subscriptions through <b>RevenueCat</b>, built but switched off",
           "<b>Partners:</b> TriggerMD, XIMMD and others link out from the Market",
-        ], say: "A few supporting services complete the picture. The exercise library, with seven hundred and forty one exercises and photos, is built into the app, so there's no outside service to pay for or depend on. Emails, like sign-up confirmations and password resets, currently go through Supabase's built-in email, which only sends a few messages an hour. Connecting Resend fixes that before launch. Subscriptions use Apple and Google payments through a service called RevenueCat. That part is built, but switched off until the plans are approved. And the Market links out to partners such as TriggerMD and XIMMD." },
+        ], say: "A few supporting services complete the picture. The exercise library, with more than one hundred and eighty exercises written in-house, is built into the app, so there's no outside service to pay for or depend on. Emails, like sign-up confirmations and password resets, currently go through Supabase's built-in email, which only sends a few messages an hour. Connecting Resend fixes that before launch. Subscriptions use Apple and Google payments through a service called RevenueCat. That part is built, but switched off until the plans are approved. And the Market links out to partners such as TriggerMD and XIMMD." },
       { title: "Accounts and owners", html: table(["Service", "What it's for", "Account"], [
           ["GitHub", "The code", "ssolishah1-cyber / wellness-marketplace (transfer to Ben)"],
           ["Vercel", "Website hosting", "Team: wellness-jumpstart"],
@@ -363,7 +363,7 @@ const VIDEOS = [
       { title: "Fitness", bullets: [
           "Build a workout: pick an area and 10, 20 or 30 minutes",
           "★ marks areas recommended for the health focus",
-          "Exercises with photos, steps, shuffle and mark as done",
+          "Exercises with steps, shuffle and mark as done",
         ], app: async (f) => {
           await tapIn(f.locator('nav a[href="/app/workouts"]').last()); await pause(900);
           const b = f.locator('section[aria-label="Build a workout"]');
@@ -375,7 +375,7 @@ const VIDEOS = [
       { title: "Weekly plan and library", bullets: [
           "A week of strength, cardio and mobility on the chosen days",
           "Each exercise can be swapped for a similar one",
-          "Exercise library: 700+ exercises, search and filters",
+          "Exercise library: 180+ exercises, search and filters",
         ], app: async (f, p) => {
           await tapIn(f.locator('nav a[href="/app/workouts"]').last()); await pause(900);
           await tapIn(f.locator('section[aria-label="This week"] button:not([aria-label*="Rest day"])').first());
@@ -383,7 +383,7 @@ const VIDEOS = [
           await tapIn(f.getByRole("link", { name: /Exercise library/ })); await pause(1200);
           await tapIn(f.getByRole("button", { name: "Stretch & mobility" }));
         },
-        say: "Below, the weekly plan schedules strength, cardio and mobility on the days the client chose. Each exercise can be swapped for a similar one. The exercise library has more than seven hundred exercises, with search, type and muscle filters, ranked for the client's level and health focus." },
+        say: "Below, the weekly plan schedules strength, cardio and mobility on the days the client chose. Each exercise can be swapped for a similar one. The exercise library has more than one hundred and eighty exercises, with search, type and muscle filters, ranked for the client's level and health focus." },
       { title: "Health guides and Learn", bullets: [
           "Guides for 8 health focuses: eat more, go easy on, habits, sources",
           "Meal ideas for each focus",

@@ -1,12 +1,8 @@
 import type { ConditionId, FitnessLevel, WorkoutPlace } from "@/lib/nutrition/types";
 
-// Open-source exercise library: Free Exercise DB (public domain, Unlicense),
-// imported by scripts/fetch-exercises.mjs into public/exercises.json at a
-// pinned commit. Photos load from the same commit. Nothing about the user is
-// ever sent anywhere: matching happens on the device. The source isn't shown
-// to users (public domain, no credit required); the app presents it as its own.
-
-export const EXERCISE_DB_COMMIT = "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5";
+// Our own exercise library, written in-house in content/exercises.txt and
+// turned into public/exercises.json by scripts/build-exercises.mjs. Nothing
+// about the user is ever sent anywhere: matching happens on the device.
 
 export interface DbExercise {
   id: string;
@@ -19,13 +15,7 @@ export interface DbExercise {
   primaryMuscles: string[];
   secondaryMuscles: string[];
   instructions: string[];
-  images: string[];
 }
-
-/** Photo URL on the jsDelivr CDN, with GitHub as the fallback (see ExercisePhoto). */
-export const photoUrl = (path: string, fallback = false) => fallback
-  ? `https://raw.githubusercontent.com/yuhonas/free-exercise-db/${EXERCISE_DB_COMMIT}/exercises/${path}`
-  : `https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@${EXERCISE_DB_COMMIT}/exercises/${path}`;
 
 export async function loadExerciseDb(): Promise<DbExercise[]> {
   const res = await fetch(`${import.meta.env.BASE_URL}exercises.json`);

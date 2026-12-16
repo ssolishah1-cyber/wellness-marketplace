@@ -14,7 +14,7 @@ const IN_APP: Record<string, { to: string; title: string; text: string }[]> = {
   fitness: [
     { to: "/workouts", title: "Your weekly workout plan", text: "Home or gym, matched to your level and health focus" },
     { to: "/workouts/quick?area=full&min=20", title: "Build a workout", text: "Pick a body area and a time; we choose the exercises" },
-    { to: "/workouts/library", title: "Exercise library", text: "700+ exercises with photos and step-by-step instructions" },
+    { to: "/workouts/library", title: "Exercise library", text: "180+ exercises with step-by-step instructions" },
   ],
   "weight-management": [
     { to: "/health/weight_loss", title: "Weight loss guide", text: "What to eat more of, what to limit, daily habits and meal ideas" },

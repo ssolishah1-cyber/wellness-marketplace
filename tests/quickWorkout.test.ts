@@ -37,3 +37,16 @@ describe("build a workout", () => {
     expect(recommendedAreas(["weight_loss", "heart_health"])).toContain("cardio");
   });
 });
+
+describe("every kind of member gets a full workout", () => {
+  it("fills 10, 20 and 30 minutes for each level, place and health focus", () => {
+    const focuses = [[], ["hypertension"], ["ibs"], ["relaxation"], ["hypertension", "ibs", "diabetes"]];
+    for (const fitness_level of ["beginner", "intermediate", "advanced"] as const)
+      for (const workout_place of ["home", "gym"] as const)
+        for (const conditions of focuses as never[][])
+          for (const a of AREAS) for (const [min, n] of [[10, 4], [20, 6], [30, 8]] as const) {
+            const w = buildQuickWorkout(db, { fitness_level, workout_place, conditions }, a.id, min, 3);
+            expect(w.items.length, `${fitness_level} ${workout_place} ${conditions} ${a.id} ${min}`).toBe(n);
+          }
+  });
+});

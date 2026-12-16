@@ -140,36 +140,36 @@ describe("health data in demo mode", () => {
   });
 });
 
-describe("open exercise library matching", async () => {
+describe("exercise library matching", async () => {
   const { readFileSync } = await import("fs");
   const { exerciseFit, rankExercises, alternativesFor } = await import("@/lib/exerciseDb");
   const db = JSON.parse(readFileSync("public/exercises.json", "utf8")).exercises;
   const beginnerHome = { fitness_level: "beginner" as const, workout_place: "home" as const, conditions: [] as never[] };
-  it("has the imported dataset with photos", () => {
-    expect(db.length).toBeGreaterThan(600);
-    expect(db.every((e: { images: string[] }) => e.images.length > 0)).toBe(true);
+  it("has our own library with steps and no outside photos", () => {
+    expect(db.length).toBeGreaterThanOrEqual(180);
+    expect(db.every((e: { instructions: string[]; images?: string[] }) => e.instructions.length >= 2 && !e.images)).toBe(true);
   });
   it("keeps beginners at home on beginner, home-equipment moves", () => {
     const r = rankExercises(db, beginnerHome);
-    expect(r.length).toBeGreaterThan(100);
+    expect(r.length).toBeGreaterThan(90);
     expect(r.every(({ e }) => e.level === "beginner" && !["machine", "cable", "barbell"].includes(e.equipment))).toBe(true);
   });
   it("drops static holds and jumping for blood pressure", () => {
     const p = { fitness_level: "advanced" as const, workout_place: "gym" as const, conditions: ["hypertension"] as never[] };
     const r = rankExercises(db, p);
     expect(r.some(({ e }) => e.category === "plyometrics" || (e.force === "static" && e.category === "strength"))).toBe(false);
-    expect(exerciseFit(db.find((e: { id: string }) => e.id === "Plank"), p).ok).toBe(false);
+    expect(exerciseFit(db.find((e: { id: string }) => e.id === "plank"), p).ok).toBe(false);
   });
   it("puts stretching first for stress & sleep", () => {
     const r = rankExercises(db, { ...beginnerHome, conditions: ["relaxation"] as never[] });
     expect(r.slice(0, 10).every(({ e }) => e.category === "stretching")).toBe(true);
   });
   it("finds same-muscle swaps for plan exercises", () => {
-    const alts = alternativesFor(db, ["chest", "triceps"], "Pushups", beginnerHome);
+    const alts = alternativesFor(db, ["chest", "triceps"], "push-up", beginnerHome);
     expect(alts.length).toBe(3);
-    expect(alts.every(({ e }) => e.id !== "Pushups" && e.primaryMuscles.some((m: string) => ["chest", "triceps"].includes(m)))).toBe(true);
+    expect(alts.every(({ e }) => e.id !== "push-up" && e.primaryMuscles.some((m: string) => ["chest", "triceps"].includes(m)))).toBe(true);
   });
-  it("links every plan exercise photo to a real dataset entry", async () => {
+  it("links every plan exercise to a real library entry", async () => {
     const { EXERCISES } = await import("@/lib/fitness");
     const ids = new Set(db.map((e: { id: string }) => e.id));
     for (const e of Object.values(EXERCISES)) if (e.dbId) expect(ids.has(e.dbId), e.id).toBe(true);
