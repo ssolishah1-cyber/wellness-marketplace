@@ -42,7 +42,9 @@ file and run `npm run native:sync`.
 ## 4b. Subscriptions (Starter / Visionary / Max)
 
 Plans, prices and product IDs live in `src/lib/plans.ts`. Payments stay **off** until you switch
-them on in Admin → Subscriptions, so the first version can go to review while this is set up.
+them on in Admin → Subscriptions. **Do not submit to App Review with payments off:** Apple rejected
+build 3 twice under guideline 3.1.1 because the app describes paid plans that couldn't be bought.
+Finish every step below, switch payments on, then submit the version *together with* the subscriptions.
 
 1. **App Store Connect → Business:** sign the *Paid Applications* agreement and add bank and tax
    details (Love Angel Healthcare LLC). Nothing can be sold until Apple approves this (usually 1–3 days).
@@ -127,7 +129,7 @@ free-trial length, auto-renewal terms and links to the Terms and Privacy Policy,
 
 Create a reviewer account (e.g. `appreview@yourcompany.com`), finish the setup screen,
 log a few meals, and give the email/password in App Review Information. Add:
-"Sign in with the demo account. Marketplace listings link to partner websites; no purchases happen in the app. Health-focus guidance and workouts are general education with sources and 'not medical advice' notices; the optional health focus is saved only after consent. Exercise photos come from the public-domain Free Exercise DB. Sign-in is email and password only, so Sign in with Apple is not required."
+"Sign in with the demo account. The account has no plan, so you can test buying: Home > See plans. Plans use In-App Purchase. Marketplace listings link to partner websites for real-world services. Health-focus guidance and workouts are general education with sources and 'not medical advice' notices; the optional health focus is saved only after consent. Exercise photos come from the public-domain Free Exercise DB. Sign-in is email and password only, so Sign in with Apple is not required."
 
 ## 8. Screenshots
 
@@ -135,6 +137,12 @@ Needed: iPhone 6.9" (1320 × 2868) and Android phone. Suggested screens: Home (F
 
 ## 9. Before submitting
 
+- [ ] Supabase project is running, not paused (free projects pause when idle; sign-in then fails for the reviewer)
+- [ ] RevenueCat: App Store app, 16 products, 3 entitlements; webhook deployed and tested
+- [ ] Each subscription has a review screenshot, and all are added to the same submission as the app version
+- [ ] Sandbox purchase and Restore tested in TestFlight on the build being submitted
+- [ ] Payments switched ON in Admin → Subscriptions; the reviewer account has no plan and is not staff
+- [ ] App Store description includes a Terms of Use link and a Privacy Policy link
 - [ ] App ID decided and applied (`npm run native:sync`)
 - [ ] Supabase: Pro plan, custom SMTP, redirect URL for the app scheme
 - [ ] Privacy Policy and Terms approved by a lawyer (`VITE_LEGAL_APPROVED=true`), support email set

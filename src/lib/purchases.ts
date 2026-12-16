@@ -13,6 +13,9 @@ const KEY = platform === "ios" ? (import.meta.env.VITE_REVENUECAT_IOS_KEY as str
 
 export const purchasesAvailable = Capacitor.isNativePlatform() && !!KEY;
 
+/** Store wording for this device. The iPhone app must not mention Google Play, and vice versa. */
+export const storeAccount = platform === "ios" ? "Apple Account" : platform === "android" ? "Google Play account" : "Apple Account or Google Play account";
+
 type Rc = typeof import("@revenuecat/purchases-capacitor").Purchases;
 let rc: Promise<Rc> | null = null;
 let loggedIn: string | null = null;

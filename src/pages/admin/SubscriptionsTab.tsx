@@ -20,7 +20,7 @@ export default function SubscriptionsTab() {
   if (!s) return <ErrorNote error={stats.error} />;
   const flip = () => {
     const on = !s.paywall_enabled;
-    if (on && !confirm("Switch payments on? People without a plan will lose access to nutrition, workouts and guides. Only do this once the plans are approved in the App Store.")) return;
+    if (on && !confirm("Switch payments on? People without a plan will lose access to nutrition, workouts and guides. Do this before sending the app to App Review, once a test purchase works in TestFlight: Apple reviews the plans with payments on.")) return;
     toggle.mutate(on);
   };
 
@@ -30,7 +30,7 @@ export default function SubscriptionsTab() {
         <Power className={`h-6 w-6 ${s.paywall_enabled ? "text-emerald-600" : "text-amber-600"}`} />
         <div className="min-w-0 flex-1">
           <b>Payments are {s.paywall_enabled ? "ON" : "OFF"}</b>
-          <p className="text-xs text-slate-500">{s.paywall_enabled ? "Nutrition, workouts and guides need a plan. The Market is free." : "Everything is free for everyone. Switch on once the plans are live in the App Store."}{!purchasesAvailable && " (Buying works in the phone app.)"}</p>
+          <p className="text-xs text-slate-500">{s.paywall_enabled ? "Nutrition, workouts and guides need a plan. The Market is free." : "Everything is free for everyone and the plans are hidden. Switch on before App Review so Apple can find and test the plans."}{!purchasesAvailable && " (Buying works in the phone app.)"}</p>
         </div>
         <button className={s.paywall_enabled ? "btn-outline" : "btn-primary"} disabled={toggle.isPending} onClick={flip}>{s.paywall_enabled ? "Switch off" : "Switch on"}</button>
       </section>

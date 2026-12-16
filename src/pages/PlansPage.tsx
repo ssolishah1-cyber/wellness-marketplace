@@ -3,7 +3,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpen, Check, Crown, RotateCcw } from "lucide-react";
 import { PLANS, TERMS, TRIAL_DAYS, perMonth, productId, termPrice, usd, type Plan, type PlanId, type Term } from "@/lib/plans";
-import { buy, purchasesAvailable, restore, storePrices } from "@/lib/purchases";
+import { buy, purchasesAvailable, restore, storeAccount, storePrices } from "@/lib/purchases";
+import { isNative } from "@/lib/native";
 import { useAccess } from "@/components/access";
 import { SignInPrompt } from "@/components/nutrition";
 import { ErrorNote, Spinner, useViewer } from "@/components/ui";
@@ -33,14 +34,19 @@ export default function PlansPage() {
   if (isLoading) return <Spinner />;
   if (!uid) return <SignInPrompt what="choose a plan" />;
   const tiers = [PLANS.find((p) => p.id === starter)!, PLANS.find((p) => p.id === "visionary")!, PLANS.find((p) => p.id === "max")!];
-  const price = (p: Plan) => prices.data?.[productId(p.id, term)] ?? usd(termPrice(p.monthly, term));
+  // In the phone app show only the store's own (localised) price; the website shows US list prices.
+  const storePrice = (p: Plan) => prices.data?.[productId(p.id, term)];
+  const price = (p: Plan) => storePrice(p) ?? (purchasesAvailable ? "—" : usd(termPrice(p.monthly, term)));
+  const usPrice = (p: Plan) => price(p) === usd(termPrice(p.monthly, term));
+  const storeProblem = purchasesAvailable && !prices.isLoading && tiers.some((p) => !storePrice(p));
+  const trialLikely = !a.sub; // the store decides; people who subscribed before don't get a second trial
   const current = a.sub?.plan;
 
   return (
     <div className="mx-auto grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-4">
       <div className="animate-rise text-center">
         <h1 className="text-[28px] font-extrabold">Choose your plan</h1>
-        <p className="text-sm text-ink-2">Start with a <b>{TRIAL_DAYS}-day free trial</b>. Cancel anytime before it ends and you won't be charged.</p>
+        <p className="text-sm text-ink-2">New subscribers get a <b>{TRIAL_DAYS}-day free trial</b>. Cancel at least 24 hours before it ends and you won't be charged.</p>
       </div>
 
       <div className="mx-auto flex flex-wrap justify-center gap-1 rounded-full bg-[#e8eee7] p-1" role="group" aria-label="Billing period">
@@ -72,27 +78,33 @@ export default function PlansPage() {
               <div>
                 <b className="num font-display text-[28px] leading-none">{price(p)}</b>
                 <span className="text-sm text-ink-muted"> {term === 1 ? "/ month" : `for ${term} months`}</span>
-                {term > 1 && <p className="num text-xs text-brand-700">{usd(perMonth(p.monthly, term))}/month · was {usd(p.monthly)}</p>}
+                {term > 1 && usPrice(p) && <p className="num text-xs text-brand-700">{usd(perMonth(p.monthly, term))}/month · was {usd(p.monthly)}</p>}
               </div>
               <ul className="grid gap-1.5 text-sm">{p.perks.map((k) => <li key={k} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{k}</li>)}</ul>
               {best && <p className="flex items-center gap-1.5 rounded-xl bg-citrus-50 p-2 text-xs text-citrus-600"><BookOpen className="h-3.5 w-3.5" /> Physical book shipped free after your trial</p>}
               {current === p.id && a.can(p.features[0])
                 ? <span className="btn-outline justify-center">Your current plan</span>
                 : purchasesAvailable
-                  ? <button className={best ? "btn-primary" : "btn-outline"} disabled={purchase.isPending} onClick={() => purchase.mutate({ plan: p.id, months: term })}>Start free trial</button>
-                  : <span className="rounded-xl bg-ground p-2 text-center text-xs text-ink-2">Subscribe in the Fitologika app for iPhone or Android</span>}
+                  ? <button className={best ? "btn-primary" : "btn-outline"} disabled={purchase.isPending || !storePrice(p)} onClick={() => purchase.mutate({ plan: p.id, months: term })}>{trialLikely ? "Start free trial" : "Subscribe"}</button>
+                  : <span className="rounded-xl bg-ground p-2 text-center text-xs text-ink-2">{isNative ? "Plans are temporarily unavailable. Please try again later." : "Subscribe in the Fitologika app for iPhone or Android"}</span>}
             </section>
           );
         })}
       </div>
 
+      {storeProblem && (
+        <div className="card flex flex-wrap items-center justify-center gap-3 p-3 text-sm" role="alert">
+          <span>We couldn't load prices from the store.</span>
+          <button type="button" className="btn-outline" disabled={prices.isFetching} onClick={() => void prices.refetch()}>Try again</button>
+        </div>
+      )}
       <ErrorNote error={purchase.error ?? restoreM.error} />
       {purchasesAvailable && <button type="button" className="mx-auto flex items-center gap-1.5 text-sm font-semibold text-brand-700" disabled={restoreM.isPending} onClick={() => restoreM.mutate()}><RotateCcw className="h-4 w-4" /> Restore purchases</button>}
 
       <p className="text-center text-[11px] leading-relaxed text-ink-muted">
-        After the {TRIAL_DAYS}-day free trial, the plan renews automatically at the price shown for the period you chose, until you cancel.
-        Payment is charged to your Apple ID or Google Play account. Cancel at least 24 hours before the end of the trial or period in your
-        store account settings. Prices in US dollars; your store may show local prices. <Link to="/terms" className="font-semibold text-brand-700">Terms</Link> · <Link to="/privacy" className="font-semibold text-brand-700">Privacy</Link>
+        After any free trial, the plan renews automatically at the price shown for the period you chose, until you cancel.
+        Payment is charged to your {storeAccount}. Cancel at least 24 hours before the end of the trial or period in your
+        account settings.{!isNative && " Prices in US dollars; your store may show local prices."} <Link to="/terms" className="font-semibold text-brand-700">Terms</Link> · <Link to="/privacy" className="font-semibold text-brand-700">Privacy</Link>
       </p>
     </div>
   );
