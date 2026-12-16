@@ -165,7 +165,7 @@ await p.locator('header a[href="/app/profile"]').click(); await p.waitForTimeout
 await p.getByRole("link", { name: "Change plan" }).click(); await p.waitForTimeout(800);
 (await p.getByRole("heading", { name: "Choose your plan" }).count()) && (await p.getByText("$29.99", { exact: true }).count()) ? ok("plans page shows $29.99 Max") : fail("plans page");
 await p.getByRole("button", { name: /12 months/ }).click(); await p.waitForTimeout(200);
-(await p.getByText("$179.99", { exact: true }).count()) && (await p.getByText(/Physical book shipped free/).count()) ? ok("12-month Max $179.99 with free book") : fail("12-month price");
+(await p.getByText("$179.99", { exact: true }).count()) ? ok("12-month Max $179.99") : fail("12-month price");
 (await p.getByText(/renews automatically/).count()) ? ok("auto-renew terms shown") : fail("no renewal terms");
 await p.screenshot({ path: `${OUT}/p2-plans.png`, fullPage: true });
 await p.getByRole("button", { name: "Admin", exact: true }).first().click(); await p.waitForTimeout(800);

@@ -72,7 +72,8 @@ Finish every step below, switch payments on, then submit the version *together w
    then switch payments on in Admin → Subscriptions.
 6. Google Play: same products as subscriptions with base plans once the Play account exists.
 
-The free physical book for Max is shipped by you: requests appear in Admin → Subscriptions.
+The free physical book was removed from Max: Apple doesn't allow physical goods to be sold through
+In-App Purchase (guideline 3.1.3(e)). The old `book_claims` table is unused.
 
 ## 5. Store listing text (draft)
 

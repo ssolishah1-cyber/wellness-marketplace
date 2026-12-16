@@ -1,7 +1,7 @@
 // Fitologika plans (Nov 2 review with Ben):
 //   Starter   $9.99/mo: nutrition OR fitness
 //   Visionary $19.99/mo: nutrition + fitness
-//   Max       $29.99/mo: nutrition + fitness + education, plus a free physical book
+//   Max       $29.99/mo: nutrition + fitness + education
 // Paying 3, 6 or 12 months up front saves 20%, 40% or 50%. Every plan starts
 // with a 7-day free trial (the store's introductory offer).
 // Store prices end in .99, so discounted totals round up to the next .99.
@@ -20,7 +20,7 @@ export const PLANS: Plan[] = [
   { id: "visionary", tier: "Visionary", name: "Visionary", monthly: 19.99, features: ["nutrition", "fitness"],
     perks: ["Everything in Nutrition", "Everything in Fitness", "Tailored to your health focus"] },
   { id: "max", tier: "Max", name: "Max", monthly: 29.99, features: ["nutrition", "fitness", "education"],
-    perks: ["Nutrition + Fitness", "Condition guides for 8 health focuses", "Articles from our care team", "Free physical copy of Dr. Ben's book"] },
+    perks: ["Nutrition + Fitness", "Condition guides for 8 health focuses", "Articles from our care team"] },
 ];
 
 export const TERMS: { months: Term; label: string; discount: number }[] = [

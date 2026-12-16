@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Check, Crown, RotateCcw } from "lucide-react";
+import { Check, Crown, RotateCcw } from "lucide-react";
 import { PLANS, TERMS, TRIAL_DAYS, perMonth, productId, termPrice, usd, type Plan, type PlanId, type Term } from "@/lib/plans";
 import { buy, purchasesAvailable, restore, storeAccount, storePrices } from "@/lib/purchases";
 import { isNative } from "@/lib/native";
@@ -81,7 +81,6 @@ export default function PlansPage() {
                 {term > 1 && usPrice(p) && <p className="num text-xs text-brand-700">{usd(perMonth(p.monthly, term))}/month · was {usd(p.monthly)}</p>}
               </div>
               <ul className="grid gap-1.5 text-sm">{p.perks.map((k) => <li key={k} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{k}</li>)}</ul>
-              {best && <p className="flex items-center gap-1.5 rounded-xl bg-citrus-50 p-2 text-xs text-citrus-600"><BookOpen className="h-3.5 w-3.5" /> Physical book shipped free after your trial</p>}
               {current === p.id && a.can(p.features[0])
                 ? <span className="btn-outline justify-center">Your current plan</span>
                 : purchasesAvailable
