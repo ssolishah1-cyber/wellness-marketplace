@@ -57,8 +57,12 @@ workflows:
         APP_VERSION: 1.0.0
     scripts:
       # Without this key the app can't sell plans, and Apple rejects it (guideline 3.1.1).
-      - name: Check the RevenueCat key
+      - name: Check the Supabase and RevenueCat keys
         script: |
+          # Without the Supabase values the app silently builds in demo mode.
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "SUPABASE_URL or SUPABASE_ANON_KEY is missing from the 'supabase' group in Codemagic."; exit 1
+          fi
           case "$VITE_REVENUECAT_IOS_KEY" in
             appl_*) echo "RevenueCat App Store key found" ;;
             *) echo "VITE_REVENUECAT_IOS_KEY is missing or is not an App Store key (must start with appl_). Add it to the 'supabase' group in Codemagic."; exit 1 ;;
