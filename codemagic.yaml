@@ -90,4 +90,5 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Upload only. Internal testers can install it; nothing is sent to Apple for review.
+        submit_to_testflight: false
