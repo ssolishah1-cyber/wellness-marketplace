@@ -8,7 +8,7 @@ import { storeAccount, storeCompany, storeName } from "@/lib/purchases";
 const COMPANY = (import.meta.env.VITE_COMPANY_NAME as string | undefined) || "[Company name]";
 const EMAIL = (import.meta.env.VITE_SUPPORT_EMAIL as string | undefined) || "[support email]";
 const APPROVED = import.meta.env.VITE_LEGAL_APPROVED === "true";
-const UPDATED = "October 27, 2026";
+const UPDATED = "December 17, 2026";
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
